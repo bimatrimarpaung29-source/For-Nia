@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Pacarku ❤️</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+      overflow-x: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    header{
+      padding: 60px 20px;
+    }
+
+    header h1{
+      font-size: 55px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(255,255,255,0.7);
+      animation: fadeIn 2s ease;
+    }
+
+    header p{
+      font-size: 22px;
+      max-width: 850px;
+      margin: auto;
+      line-height: 1.9;
+      animation: fadeIn 3s ease;
+    }
+
+    .gallery{
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 50px;
+      padding: 20px;
+    }
+
+    .gallery img{
+      width: 300px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: 0.5s;
+    }
+
+    .gallery img:hover{
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    .love-text{
+      max-width: 950px;
+      margin: 50px auto;
+      padding: 30px;
+      font-size: 24px;
+      line-height: 2;
+      background: rgba(255,255,255,0.15);
+      border-radius: 25px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 4s ease;
+    }
+
+    .music{
+      margin: 50px 0;
+    }
+
+    .music h2{
+      margin-bottom: 20px;
+      font-size: 35px;
+    }
+
+    audio{
+      width: 350px;
+      border-radius: 20px;
+    }
+
+    footer{
+      margin-top: 50px;
+      padding: 20px;
+      background: rgba(0,0,0,0.2);
+      font-size: 18px;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* LOVE LAYERING */
+    .love {
+      position: fixed;
+      top: -20px;
+      color: red;
+      animation: fall linear forwards;
+      z-index: 9999;
+      pointer-events: none;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) scale(0.8);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>For Chanya Tahira Ibrahim ❤️</h1>
+
+    <p>
+      Untuk Nia, Suprise ini nggak seberapa
+      Dibanding Bahagianya aku Punya Kamu
+      Semoga Kamu Suka ya Sayang ❤️
+      Terima kasih karena selalu Ada
+      selalu mendukung,
+      dan selalu membuatku merasa dicintai.
+    </p>
+  </header>
+
+  <!-- FOTO -->
+  <section class="gallery">
+
+    <img src="1.jpeg">
+
+    <img src="3.jpeg">
+
+    <img src="2.jpeg">
+
+  </section>
+
+  <!-- KATA-KATA -->
+  <section class="love-text">
+
+    <p>
+      Sayangku,
+      Kalau suatu hari kamu lelah, ingat ya…
+      Ada aku yang selalu memilih kamu, berkali-kali, setiap hari. 💖
+      
+      Dan sebenarnya…
+      Pesan ini cuma awal dari surprise kecil buat kamu.
+      Karena seseorang seistimewa kamu pantas mendapatkan lebih dari sekadar kata-kata. 🌹✨
+      Aku mencintaimu lebih dari apa yang bisa dijelaskan oleh kata-kata ❤️
+    </p>
+
+  </section>
+
+  <!-- LAGU -->
+  <section class="music">
+
+    <h2>🎵 Saonari Sogot Haduan 🎵</h2>
+
+    <audio controls autoplay loop>
+        <source src="SAONARI SOGOT HADUAN.mp3" type="audio/mpeg">
+    </audio>
+
+    <p style="margin-top:15px;">
+      Play music for you dear <b>❤️</b>
+    </p>
+
+  </section>
+
+  <footer>
+    I ❤️ U Niaku
+  </footer>
+
+  <!-- SCRIPT LOVE -->
+  <script>
+
+    function createLove() {
+
+      const love = document.createElement("div");
+
+      love.classList.add("love");
+
+      const hearts = ["❤️","💖","💕","💘","💝","💗"];
+
+      love.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+      love.style.left = Math.random() * window.innerWidth + "px";
+
+      love.style.fontSize = (Math.random() * 25 + 20) + "px";
+
+      love.style.animationDuration = (Math.random() * 4 + 3) + "s";
+
+      document.body.appendChild(love);
+
+      setTimeout(() => {
+        love.remove();
+      }, 7000);
+    }
+
+    // Layering banyak love sekaligus
+    setInterval(() => {
+
+      for(let i = 0; i < 6; i++) {
+        createLove();
+      }
+
+    }, 400);
+
+  </script>
+
+</body>
+</html>
